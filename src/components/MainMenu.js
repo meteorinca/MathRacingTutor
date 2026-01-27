@@ -6,7 +6,7 @@
 import { startGame } from '../utils/gameState.js';
 
 export function renderMainMenu(container) {
-    container.innerHTML = `
+  container.innerHTML = `
     <div class="animated-bg"></div>
     
     <main class="menu-container">
@@ -67,29 +67,29 @@ export function renderMainMenu(container) {
     </main>
   `;
 
-    // Add event listeners
-    document.getElementById('btn-play-bricks').addEventListener('click', () => {
-        startGame('bricks');
-        window.dispatchEvent(new CustomEvent('navigateTo', { detail: 'bricks' }));
-    });
+  // Add event listeners
+  document.getElementById('btn-play-bricks').addEventListener('click', () => {
+    startGame('bricks');
+    window.dispatchEvent(new CustomEvent('navigateTo', { detail: 'bricks' }));
+  });
 
-    document.getElementById('btn-play-racing').addEventListener('click', () => {
-        startGame('racing');
-        window.dispatchEvent(new CustomEvent('navigateTo', { detail: 'racing' }));
-    });
+  document.getElementById('btn-play-racing').addEventListener('click', () => {
+    startGame('racing');
+    window.dispatchEvent(new CustomEvent('navigateTo', { detail: 'racing' }));
+  });
 
-    // Add entrance animations
-    const cards = container.querySelectorAll('.game-card');
-    cards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(40px)';
+  // Add entrance animations
+  const cards = container.querySelectorAll('.game-card');
+  cards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px)';
 
-        setTimeout(() => {
-            card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, 200 + index * 150);
-    });
+    setTimeout(() => {
+      card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, 200 + index * 150);
+  });
 }
 
 // Menu-specific styles
@@ -101,14 +101,14 @@ menuStyles.textContent = `
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: var(--space-2xl) var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
     position: relative;
     z-index: 1;
   }
 
   .menu-header {
     text-align: center;
-    margin-bottom: var(--space-3xl);
+    margin-bottom: var(--space-xl);
   }
 
   .menu-title {
@@ -148,7 +148,7 @@ menuStyles.textContent = `
 
   .game-card {
     position: relative;
-    padding: var(--space-2xl);
+    padding: var(--space-lg) var(--space-xl);
     text-align: center;
     overflow: hidden;
   }
@@ -181,8 +181,8 @@ menuStyles.textContent = `
   }
 
   .card-icon {
-    font-size: 4rem;
-    margin-bottom: var(--space-lg);
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
     display: block;
   }
 
@@ -202,7 +202,7 @@ menuStyles.textContent = `
   .card-features {
     list-style: none;
     text-align: left;
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-lg);
   }
 
   .card-features li {
@@ -233,7 +233,7 @@ menuStyles.textContent = `
   }
 
   .menu-footer {
-    margin-top: var(--space-3xl);
+    margin-top: var(--space-xl);
     text-align: center;
   }
 
